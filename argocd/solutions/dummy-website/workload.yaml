@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: dummy-website-workload
+  namespace: dummy-website-solution
+  labels:
+    platform.gitops.repository-binding: default
+    platform.gitops.project-binding: solution
+    platform.gitops.destination-binding: solution
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  project: dummy-website-solution
+  source:
+    repoURL: https://github.com/Gitarzysta92/dummy-website.git
+    targetRevision: main
+    path: argocd/solutions/dummy-website/workload
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: dummy-website-solution
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true

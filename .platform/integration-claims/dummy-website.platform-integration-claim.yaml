@@ -1,0 +1,23 @@
+apiVersion: platform.threesixty.dev/v1alpha1
+kind: PlatformIntegrationClaim
+metadata:
+  name: dummy-website
+  namespace: platform-integration-claims
+  labels:
+    platform.threesixty.dev/integration-claim: "true"
+    platform.threesixty.dev/solution: dummy-website
+    platform.threesixty.dev/solution-namespace: dummy-website-solution
+    platform.threesixty.dev/schema-version: v1
+spec:
+  solution: dummy-website
+  displayName: Dummy website
+  namespaces:
+    base:
+      name: dummy-website-solution
+  source:
+    repoURL: https://github.com/Gitarzysta92/dummy-website.git
+    targetRevision: main
+    path: argocd/solutions/dummy-website
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: dummy-website-solution
